@@ -216,8 +216,10 @@ def test_conversations_are_permanent_for_both_sides(pair):
     for tok in (p_tok, d_tok):
         assert client.delete(f"/messages/conversations/{cid}", headers=H(tok)).status_code == 405
         assert client.delete(f"/messages/files/{mid}", headers=H(tok)).status_code == 405
-    assert not any(r.path.startswith("/messages") and "DELETE" in getattr(r, "methods", set())
-                   for r in app.routes)
+    # No endpoint under /messages deletes anything. Read from the published API description, which does not
+    # depend on how a FastAPI version stores its routes internally.
+    paths = app.openapi()["paths"]
+    assert not [p for p, methods in paths.items() if p.startswith("/messages") and "delete" in methods]
     thread = client.get(f"/messages/conversations/{cid}", headers=H(p_tok)).json()
     assert [m["text"] for m in thread["messages"]] == ["Hello", "scan", "Received"]
     assert chatlog.physician_path(patient.id, doctor.id).exists()
