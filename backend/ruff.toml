@@ -1,0 +1,8 @@
+# Lint the backend with: ruff check app tests tools   (CI runs it on every push)
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "W", "F", "B", "SIM", "C4"]
+# FastAPI declares an endpoint's dependencies as `Depends(...)` defaults: the framework's idiom, not a bug.
+ignore = ["B008"]

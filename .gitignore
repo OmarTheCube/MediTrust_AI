@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local data: never commit them
+.env
+backend/storage/
+
+# Flutter build output (app/.gitignore covers the rest)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+
+# Editors and tools
+.idea/
+.claude/settings.local.json
